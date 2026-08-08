@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: oklch(97.2% 0.011 85);
+  --color-stone: oklch(94.5% 0.012 80);
+  --color-forest: oklch(31% 0.032 155);
+  --color-forest-deep: oklch(24% 0.028 155);
+  --color-champagne: oklch(75% 0.075 78);
+  --color-charcoal: oklch(19% 0 0);
+  --color-graphite: oklch(24% 0 0);
+  --color-steel: oklch(55% 0.008 240);
+  --color-ink: oklch(22% 0 0);
+  --color-sub: oklch(48% 0 0);
+
+  --font-display: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  --radius-card: 28px;
+}
+
+:root {
+  --background: oklch(97.2% 0.011 85);
+  --foreground: oklch(19% 0 0);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.glass-navbar {
+  background: rgba(250, 249, 246, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(97.2% 0.011 85);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(94.5% 0.012 80);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(55% 0.008 240);
+}
+
+/* Editorial Layout Helpers */
+.text-gradient {
+  background: linear-gradient(135deg, oklch(19% 0 0) 30%, oklch(31% 0.032 155) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, oklch(19% 0 0) 40%, oklch(75% 0.075 78) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbar for elements */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
