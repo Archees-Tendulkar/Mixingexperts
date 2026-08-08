@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Menu, X, Terminal } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
@@ -20,6 +20,14 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const [visible, setVisible] = useState(pathname !== "/");
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  // Synchronize layout visibility and mobile menu during page render changes
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setVisible(pathname !== "/");
+    setMobileMenuOpen(false);
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,9 +40,7 @@ export default function Navbar() {
   // Show/Hide Navbar dynamically based on hero entry state on Home page
   useEffect(() => {
     if (pathname !== "/") {
-      setVisible(true);
-    } else {
-      setVisible(false);
+      return;
     }
 
     const handleEntered = () => setVisible(true);
@@ -49,14 +55,7 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  // Close mobile menu on page transition
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
-  const triggerAIAssistant = () => {
-    window.dispatchEvent(new Event("toggle-ai-assistant"));
-  };
 
   const triggerRFQModal = (productName = "") => {
     const event = new CustomEvent("open-rfq", { detail: { productName } });

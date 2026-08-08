@@ -1,11 +1,11 @@
 "use client";
 
 import { INDUSTRIES, CASE_STUDIES } from "@/data/uniqueData";
-import { Dna, FlaskConical, Flame, Utensils, CheckCircle2, ChevronRight } from "lucide-react";
+import { Dna, FlaskConical, Flame, Utensils, CheckCircle2, ChevronRight, type LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 
 // Map icon strings to Lucide components
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   Capsule: Dna,
   Flask: FlaskConical,
   Flame: Flame,

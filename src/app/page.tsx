@@ -4,14 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowRight, ShieldCheck, Cpu, Award, Sliders, ChevronRight } from "lucide-react";
+import { ArrowRight, Cpu, Award, Sliders, ChevronRight } from "lucide-react";
 import IntroSplash from "@/components/IntroSplash";
 import ScrollEnterSection from "@/components/ScrollEnterSection";
 import ScrollProgressLine from "@/components/ScrollProgressLine";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
-  const [hasEntered, setHasEntered] = useState(false);
 
   // Lock scroll during loading splash screen
   useEffect(() => {
@@ -43,9 +42,7 @@ export default function Home() {
     setRotateY(0);
   };
 
-  const triggerAIAssistant = () => {
-    window.dispatchEvent(new Event("toggle-ai-assistant"));
-  };
+
 
   const triggerRFQModal = (productName = "") => {
     const event = new CustomEvent("open-rfq", { detail: { productName } });
@@ -65,7 +62,6 @@ export default function Home() {
           <ScrollProgressLine />
           <ScrollEnterSection
             onEnter={() => {
-              setHasEntered(true);
               window.dispatchEvent(new Event("hero-entered"));
             }}
           />

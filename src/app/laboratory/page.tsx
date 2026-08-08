@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Sliders, Activity, Compass, Settings2, ShieldCheck, ChevronRight, BarChart3 } from "lucide-react";
+import { Activity, Settings2, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function LaboratoryPage() {
@@ -96,7 +96,7 @@ export default function LaboratoryPage() {
               </h3>
             </div>
             <p className="text-xs text-sub leading-relaxed max-w-xl">
-              Select a process fluid profile below to simulate the fluid's shear stress curve and analyze the corresponding impeller specifications required for full-scale trials.
+              Select a process fluid profile below to simulate the fluid&apos;s shear stress curve and analyze the corresponding impeller specifications required for full-scale trials.
             </p>
 
             <div className="flex gap-2">

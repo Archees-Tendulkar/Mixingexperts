@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { ShieldCheck, Award, Factory, HelpCircle, FileCheck } from "lucide-react";
+import { ShieldCheck, Factory, FileCheck } from "lucide-react";
 import { CERTIFICATIONS } from "@/data/uniqueData";
 
 export default function AboutPage() {

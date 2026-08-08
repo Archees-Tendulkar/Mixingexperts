@@ -14,7 +14,9 @@ export default function IntroSplash({ onDone }: IntroSplashProps) {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setShouldReduceMotion(mediaQuery.matches);
+    setTimeout(() => {
+      setShouldReduceMotion(mediaQuery.matches);
+    }, 0);
   }, []);
 
   return (

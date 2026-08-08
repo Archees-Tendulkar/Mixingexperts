@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RFQModal from "@/components/RFQModal";
+import AIAssistant from "@/components/AIAssistant";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps) {
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
+        <AIAssistant />
         <RFQModal />
       </body>
     </html>

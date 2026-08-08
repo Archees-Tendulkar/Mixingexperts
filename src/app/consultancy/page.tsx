@@ -5,11 +5,6 @@ import { Compass, ShieldCheck, Sliders, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function ConsultancyPage() {
-  const triggerRFQModal = (productName = "") => {
-    const event = new CustomEvent("open-rfq", { detail: { productName } });
-    window.dispatchEvent(event);
-  };
-
   return (
     <div className="pt-32 pb-24 bg-ivory min-h-screen">
       <div className="max-w-7xl mx-auto px-6 md:px-12">

@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     try {
       const fileData = await fs.readFile(FILE_PATH, "utf-8");
       inquiries = JSON.parse(fileData);
-    } catch (e) {
+    } catch {
       // File does not exist yet or is empty
     }
 
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       { success: true, id: rfqId, message: "Lead recorded in database log." },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("API RFQ submission error:", error);
     return NextResponse.json(
       { error: "Internal server processing failure." },
@@ -69,7 +69,7 @@ export async function GET(request: Request) {
 
     const fileData = await fs.readFile(FILE_PATH, "utf-8");
     return NextResponse.json(JSON.parse(fileData));
-  } catch (error) {
+  } catch {
     // Return empty list if no file exists
     return NextResponse.json([]);
   }
@@ -91,7 +91,7 @@ export async function PUT(request: Request) {
 
     await fs.writeFile(FILE_PATH, JSON.stringify(data, null, 2), "utf-8");
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Server write error" }, { status: 500 });
   }
 }

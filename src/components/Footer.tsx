@@ -8,10 +8,16 @@ import { Award, Compass, Shield, Mail, Phone, MapPin } from "lucide-react";
 export default function Footer() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(pathname !== "/");
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  // Synchronize layout visibility during page render changes
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setVisible(pathname !== "/");
+  }
 
   useEffect(() => {
     if (pathname !== "/") {
-      setVisible(true);
       return;
     }
 
